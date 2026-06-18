@@ -1,6 +1,5 @@
 class PlantError(Exception):
     def __init__(self, plant: str) -> None:
-        self.plnt = plant
         message: str = f"Invalid plant name to water: '{plant}'"
         super().__init__(message)
 

@@ -5,14 +5,12 @@ class GardenError(Exception):
 
 class PlantError(GardenError):
     def __init__(self, plant: str):
-        self.plnt = plant
         message: str = f"The {plant} plant is wilting!"
         super().__init__(message)
 
 
 class WaterError(GardenError):
     def __init__(self, litter: int):
-        self.litter = litter
         message: str = f"Not enough litter only {litter} in the tank!"
         super().__init__(message)
 

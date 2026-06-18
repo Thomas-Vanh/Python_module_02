@@ -13,13 +13,15 @@ def garden_operations(operation_number: int) -> None:
 
 def test_error_types() -> None:
     print("=== Garden Error Types Demo ===")
-    for i in range(3):
+    i = 0
+    while i <= 4:
         print(f"Testing operation {i}...")
         try:
             garden_operations(i)
         except (ValueError, ZeroDivisionError,
                 FileNotFoundError, TypeError) as e:
-            print(f"Caught {type(e).__name__}: {e}")
+            print(f"Caught {e.__class__.__name__}: {e}")
+        i += 1
     print("Operation completed successfully")
     print()
     print("All error types tested successfully!")
