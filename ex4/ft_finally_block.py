@@ -11,7 +11,7 @@ def water_plant(plant_name: str) -> None:
         raise PlantError(plant_name)
 
 
-def test_watering_system():
+def test_watering_system() -> None:
     print("=== Garden Watering System ===")
     print("Testing valid plants...")
     try:
