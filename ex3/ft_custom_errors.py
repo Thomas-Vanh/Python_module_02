@@ -1,18 +1,13 @@
 class GardenError(Exception):
-    def __init__(self, message):
-        super().__init__(message)
+    pass
 
 
 class PlantError(GardenError):
-    def __init__(self, plant: str):
-        message: str = f"The {plant} plant is wilting!"
-        super().__init__(message)
+    pass
 
 
 class WaterError(GardenError):
-    def __init__(self, litter: int):
-        message: str = f"Not enough litter only {litter} in the tank!"
-        super().__init__(message)
+    pass
 
 
 def test_error() -> None:
@@ -20,23 +15,23 @@ def test_error() -> None:
     print()
     print("Testing PlantError...")
     try:
-        raise PlantError("Tomato")
+        raise PlantError("The Tomato plant is wilting!")
     except PlantError as e:
         print(f"Caught PlantError: {e}")
     print()
     print("Testing WaterError...")
     try:
-        raise WaterError(42)
+        raise WaterError("Too much litter max 10 in the tank!")
     except WaterError as e:
         print(f"Caught WaterError: {e}")
     print()
     print("Testing catching all garden errors...")
     try:
-        raise WaterError(42)
+        raise WaterError("Too much litter max 10 in the tank!")
     except GardenError as e:
         print(f"Caught GardenError: {e}")
     try:
-        raise PlantError("Tomato")
+        raise PlantError("The Tomato plant is wilting!")
     except GardenError as e:
         print(f"Caught GardenError: {e}")
     print()
